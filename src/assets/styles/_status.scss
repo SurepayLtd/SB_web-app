@@ -109,6 +109,10 @@
     background-color: $status-overpaid;
   }
 
+  &.status-crb-pending {
+    background-color: $status-crb-pending;
+  }
+
   &.status-chargeoff {
     background-color: $status-chargeoff;
   }

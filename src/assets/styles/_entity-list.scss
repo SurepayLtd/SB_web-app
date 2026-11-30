@@ -44,6 +44,7 @@
     --loan-alert: #{$msg-danger};
     --loan-alert-bg: #{rgba($msg-danger, 12%)};
     --loan-violet: #{$amethyst};
+    --loan-violet-bg: #{rgba($amethyst, 12%)};
     --loan-btn-primary-bg: #{map.get(palette.$primary-palette, 500)};
     --loan-btn-primary-bg-h: #{map.get(palette.$primary-palette, 700)};
 
@@ -442,6 +443,10 @@
     background: var(--loan-partial);
   }
 
+  .list-row.crb-pending .rail {
+    background: var(--loan-violet);
+  }
+
   .list-row.closed .rail {
     background: var(--loan-text-3);
   }
@@ -556,6 +561,16 @@
 
   .status-pill.pending .dot {
     background: var(--loan-partial);
+  }
+
+  .status-pill.crb-pending {
+    color: var(--loan-violet);
+    border-color: var(--loan-violet);
+    background: var(--loan-violet-bg);
+  }
+
+  .status-pill.crb-pending .dot {
+    background: var(--loan-violet);
   }
 
   .status-pill.closed {

@@ -8,7 +8,7 @@
 
 /* ── Design tokens ──────────────────────────────────────────── */
 :host {
-  --ch-blue-700: #1565c0;
+  --ch-blue-700: #2d318e;
   --ch-blue-600: #1976d2;
   --ch-blue-100: #bbdefb;
   --ch-blue-50: #e3f2fd;
@@ -31,6 +31,7 @@
   --pr-savings: #2e7d32;
   --pr-savings-bg: #e8f5e9;
   --pr-fixed: #6a1b9a;
+  --pr-crb: #9b59b6;
   --pr-fixed-bg: #f3e5f5;
   --pr-recurring: #00695c;
   --pr-recurring-bg: #e0f2f1;
@@ -519,6 +520,12 @@
 
 .status-pill.arrears .dot {
   background: var(--ch-alert);
+}
+
+.status-pill.crb-pending {
+  color: var(--pr-crb);
+  border-color: var(--pr-fixed);
+  background: var(--ch-partial-bg);
 }
 
 .status-pill.overpaid {
