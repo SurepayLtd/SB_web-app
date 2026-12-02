@@ -6,8 +6,19 @@ import { MatButtonModule } from '@angular/material/button';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MatDivider } from '@angular/material/list';
 import { MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
-import { MatCell, MatCellDef, MatColumnDef, MatHeaderCell,
-  MatHeaderCellDef, MatHeaderRow, MatHeaderRowDef, MatNoDataRow, MatRow, MatRowDef, MatTable } from '@angular/material/table';
+import {
+  MatCell,
+  MatCellDef,
+  MatColumnDef,
+  MatHeaderCell,
+  MatHeaderCellDef,
+  MatHeaderRow,
+  MatHeaderRowDef,
+  MatNoDataRow,
+  MatRow,
+  MatRowDef,
+  MatTable
+} from '@angular/material/table';
 import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
@@ -86,6 +97,8 @@ export class CreditBureauOrganisationComponent implements OnInit {
 
       this.organisation = pageData.organisation;
       this.organisationBureauId = pageData.organisationCreditBureauId;
+      this.mappings = pageData.mappings ?? [];
+
     });
   }
 
@@ -140,12 +153,13 @@ export class CreditBureauOrganisationComponent implements OnInit {
       return;
     }
 
-    this.systemService.getCreditBureauLoanProductMapping(this.organisationBureauId)
-      .subscribe({
-        next: (mappings: any[]) => {this.mappings = mappings || [];},
-        error: (error: any) => {
-          console.error('Failed to load loan product mappings:', error);
-        }
-      });
+    this.systemService.getCreditBureauLoanProductMapping(this.organisationBureauId).subscribe({
+      next: (response: any) => {
+        this.mappings = Array.isArray(response) ? response : (response?.data ?? response?.content ?? []);
+      },
+      error: (error: any) => {
+        console.error('Failed to load loan product mappings:', error);
+      }
+    });
   }
 }

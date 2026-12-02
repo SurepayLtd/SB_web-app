@@ -71,14 +71,7 @@ export class FrequentPostingsComponent implements OnInit {
   /** True if multiple debit entries are allowed. */
   allowMultipleDebitEntries: boolean;
 
-  /**
-   * Retrieves the offices, accounting rules, currencies and payment types data from `resolve`.
-   * @param {FormBuilder} formBuilder Form Builder.
-   * @param {AccountingService} accountingService Accounting Service.
-   * @param {SettingsService} settingsService Settings Service.
-   * @param {ActivatedRoute} route Activated Route.
-   * @param {Router} router Router for navigation.
-   */
+
   constructor() {
     this.route.data.subscribe((data: { offices: any; accountingRules: any; currencies: any; paymentTypes: any }) => {
       this.officeData = data.offices;
@@ -156,16 +149,36 @@ export class FrequentPostingsComponent implements OnInit {
    * @returns {FormGroup} Affected gl entry form.
    */
   createAffectedGLEntryForm(): UntypedFormGroup {
-    return this.formBuilder.group({
+    const group = this.formBuilder.group({
       glAccountId: [
         '',
         Validators.required
       ],
+      glAccountName: [''],
       amount: [
         '',
-        Validators.required
+        [
+          Validators.required,
+          Validators.min(1)
+        ]
       ]
     });
+
+    // Pick GL Name
+    group.get('glAccountId')?.valueChanges.subscribe((id) => {
+      const accounts = this.accountingRuleData?.flatMap((rule: any) => [
+        ...(rule.debitAccounts || []),
+        ...(rule.creditAccounts || [])
+      ]);
+
+      const account = accounts?.find((a: any) => a.id === Number(id));
+
+      if (account) {
+        group.patchValue({ glAccountName: `(${account.glCode || ''})-${account.name || ''}` }, { emitEvent: false });
+      }
+    });
+
+    return group;
   }
 
   /**

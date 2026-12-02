@@ -22,7 +22,7 @@
   align-items: center;
   padding: 24px 32px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #2563eb 0%, #1e3a5f 50%, #0f172a 100%);
+  background: linear-gradient(135deg, #2d318e 0%, #1e3a5f 50%, #0f172a 100%);
   color: #fff;
   margin-bottom: 16px;
   box-shadow:
@@ -309,7 +309,7 @@
       transition: all 0.15s ease-in-out;
 
       &:focus-visible {
-        outline: 2px solid #1976d2;
+        outline: 2px solid #2d318e;
         outline-offset: 2px;
       }
 
@@ -331,7 +331,7 @@
       }
 
       &.active {
-        background-color: #1976d2 !important;
+        background-color: #2d318e !important;
         color: #fff !important;
 
         .chart-symbol-svg {
@@ -397,7 +397,7 @@
 // ─── Dark Theme Styles ──────────────────────────────────
 :host-context(.dark-theme) {
   .account-hero-card {
-    background: linear-gradient(135deg, #1e3a8a 0%, #172554 50%, #0f172a 100%);
+    background: linear-gradient(135deg, #2d318e 0%, #172554 50%, #0f172a 100%);
     border: 1px solid rgb(255 255 255 / 10%);
     box-shadow: 0 4px 20px rgb(0 0 0 / 40%);
   }

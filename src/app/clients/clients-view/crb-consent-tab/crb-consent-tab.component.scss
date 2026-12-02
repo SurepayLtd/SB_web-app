@@ -6,6 +6,20 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+:host {
+  --crb-border: #e5e7eb;
+  --crb-text: #1f2a37;
+  --crb-text-muted: #6b7280;
+  --crb-bg: #f4f7fb;
+  --crb-bg-soft: #f9fafb;
+  --crb-primary: #1a5fb4;
+  --crb-success: #15803d;
+  --crb-danger: #b91c1c;
+  --crb-warning: #b45309;
+  --crb-radius: 10px;
+  --crb-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 12px rgba(16, 24, 40, .06);
+}
+
 .crb-container {
   padding: 1%;
   margin: 1%;
@@ -14,19 +28,6 @@
     border-radius: 8px;
   }
 
-  :host {
-    --crb-border: #e5e7eb;
-    --crb-text: #1f2a37;
-    --crb-text-muted: #6b7280;
-    --crb-bg: #f4f7fb;
-    --crb-bg-soft: #f9fafb;
-    --crb-primary: #1a5fb4;
-    --crb-success: #15803d;
-    --crb-danger: #b91c1c;
-    --crb-warning: #b45309;
-    --crb-radius: 10px;
-    --crb-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 12px rgba(16, 24, 40, .06);
-  }
 
   .crb-consent-page {
     padding: 24px;

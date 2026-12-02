@@ -711,18 +711,38 @@
             </div>
           </mat-list-item>
 
-          <mat-list-item>
-            <mat-icon matListIcon [routerLink]="['credit-bureau']">
-              <fa-icon icon="money-check" size="sm"></fa-icon>
-            </mat-icon>
-            <h4 matLine [routerLink]="['credit-bureau']">
-              {{ 'labels.heading.Credit Bureau' | translate }}
-            </h4>
-            <fa-icon (click)="arrowBooleansToggle(14)" *ngIf="!arrowBooleans[14]" icon="arrow-down" size="md"></fa-icon>
-            <fa-icon (click)="arrowBooleansToggle(14)" *ngIf="arrowBooleans[14]" icon="arrow-up" size="md"></fa-icon>
-            <p matLine *ngIf="arrowBooleans[14]" [routerLink]="['credit-bureau']">
-              {{ 'labels.text.Credit Bureau Configuration' | translate }}
-            </p>
+          <mat-list-item [routerLink]="['credit-bureau']">
+            <div class="menu-list-item-content">
+              <div class="menu-left-section" [routerLink]="['credit-bureau']">
+                <mat-icon matListIcon>
+                  <fa-icon icon="money-check" size="sm"></fa-icon>
+                </mat-icon>
+                <div matLine>
+                  {{ 'labels.heading.Credit Bureau' | translate }}
+                  @if (arrowBooleans[14]) {
+                    <p matLine [routerLink]="['credit-bureau']" class="menu-explanation">
+                      {{ 'labels.text.Credit Bureau Configuration' | translate }}
+                    </p>
+                  }
+                </div>
+              </div>
+              <div class="menu-right-section">
+                @if (!arrowBooleans[14]) {
+                  <fa-icon
+                    (click)="arrowBooleansToggle(14); $event.stopPropagation()"
+                    icon="arrow-down"
+                    size="md"
+                  ></fa-icon>
+                }
+                @if (arrowBooleans[14]) {
+                  <fa-icon
+                    (click)="arrowBooleansToggle(14); $event.stopPropagation()"
+                    icon="arrow-up"
+                    size="md"
+                  ></fa-icon>
+                }
+              </div>
+            </div>
           </mat-list-item>
         </mat-nav-list>
       </div>

@@ -1,4 +1,3 @@
-
 <!--
   Copyright since 2025 Mifos Initiative
 
@@ -6,9 +5,9 @@
   License, v. 2.0. If a copy of the MPL was not distributed with this
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 -->
-<div class="container">
+<div class="mapping-form-page">
 
-  <div class="m-b-16">
+  <div class="page-heading">
     <h3>
       {{ mode === 'create' ? 'Create Loan Product Mapping' : 'Edit Loan Product Mapping' }}
     </h3>
@@ -18,35 +17,33 @@
     </p>
   </div>
 
-  <mat-card>
+  <mat-card class="mapping-form-card">
 
     <form [formGroup]="mappingForm" (ngSubmit)="submit()">
 
       <mat-card-content>
 
-        <div class="layout-row responsive-column flex-wrap gap-16px">
+        <!-- Two-column field row -->
+        <div class="form-row form-row--two">
 
           <!-- Loan Product -->
-          <mat-form-field class="flex-half"
-                          matTooltip="Select the loan product to associate with this credit bureau."
-                          matTooltipPosition="right">
+          <mat-form-field
+            class="form-field"
+            matTooltip="Select the loan product to associate with this credit bureau."
+            matTooltipPosition="right">
 
             <mat-label>Loan Product</mat-label>
 
             <mat-select required formControlName="loanProductId">
-
               @for (loanProduct of loanProducts; track loanProduct.loanProductId) {
                 <mat-option [value]="loanProduct.loanProductId">
                   {{ loanProduct.loanProductName }}
                 </mat-option>
               }
-
             </mat-select>
 
             @if (mappingForm.controls.loanProductId.hasError('required')) {
-              <mat-error>
-                Loan Product is required.
-              </mat-error>
+              <mat-error>Loan Product is required.</mat-error>
             }
 
             @if (mode === 'create' && !isLoading && loanProducts.length === 0) {
@@ -65,7 +62,7 @@
 
           <!-- Stale Period -->
           <mat-form-field
-            class="flex-half"
+            class="form-field"
             matTooltip="Number of days before a previous credit bureau check is considered stale and a new check may be required."
             matTooltipPosition="right">
 
@@ -78,25 +75,20 @@
               formControlName="stalePeriod" />
 
             @if (mappingForm.controls.stalePeriod.hasError('required')) {
-              <mat-error>
-                Stale Period is required.
-              </mat-error>
+              <mat-error>Stale Period is required.</mat-error>
             }
 
             @if (mappingForm.controls.stalePeriod.hasError('min')) {
-              <mat-error>
-                Stale Period cannot be negative.
-              </mat-error>
+              <mat-error>Stale Period cannot be negative.</mat-error>
             }
 
           </mat-form-field>
 
         </div>
 
-        <!-- Boolean Settings -->
-        <div class="layout-row align-center flex-wrap gap-24px m-t-16 m-b-16">
+        <!-- Boolean settings -->
+        <div class="checkbox-row">
 
-          <!-- Credit Check Mandatory -->
           <mat-checkbox
             formControlName="isCreditcheckMandatory"
             matTooltip="When enabled, a successful credit bureau check is mandatory before the loan can proceed."
@@ -104,7 +96,6 @@
             Credit Check Mandatory
           </mat-checkbox>
 
-          <!-- Skip on Failure -->
           <mat-checkbox
             formControlName="skipCreditcheckInFailure"
             matTooltip="When enabled, the loan process may continue if the credit bureau check fails or the provider is unavailable, subject to other loan approval rules."
@@ -112,7 +103,6 @@
             Skip Credit Check on Failure
           </mat-checkbox>
 
-          <!-- Active -->
           <mat-checkbox
             formControlName="isActive"
             matTooltip="Determines whether this credit bureau mapping is active and available for the selected loan product."
@@ -124,7 +114,7 @@
 
       </mat-card-content>
 
-      <mat-card-actions class="layout-row align-center justify-center gap-5px">
+      <mat-card-actions class="form-actions">
 
         <button type="button" mat-raised-button (click)="cancel()">
           Cancel

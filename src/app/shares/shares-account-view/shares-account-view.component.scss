@@ -14,3 +14,11 @@
   min-width: 60%;
   font-weight: 400;
 }
+
+.account-actions {
+  margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex: 0 0 auto;
+}

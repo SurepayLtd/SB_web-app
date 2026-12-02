@@ -5,17 +5,18 @@
   License, v. 2.0. If a copy of the MPL was not distributed with this
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 -->
-<div class="container">
+<div class="mapping-details-page">
 
-  <div class="layout-row align-center justify-space-between responsive-column gap-16px">
-    <div>
+  <!-- Page heading + actions -->
+  <div class="page-heading">
+    <div class="page-heading-text">
       <h3>Loan Product Mapping Details</h3>
       <p class="text-muted">
         View the credit bureau configuration for this loan product.
       </p>
     </div>
 
-    <div class="layout-row align-center gap-8px">
+    <div class="page-heading-actions">
       <button mat-stroked-button [routerLink]="['../../../']">
         <fa-icon icon="arrow-left"></fa-icon>
         Back
@@ -29,13 +30,13 @@
   </div>
 
   @if (mapping) {
-    <mat-card>
+    <mat-card class="mapping-details-card">
 
       <mat-card-content>
 
-        <h4>Mapping Information</h4>
+        <h4 class="section-title">Mapping Information</h4>
 
-        <div class="layout-row flex-wrap gap-24px">
+        <div class="details-grid">
 
           <div class="detail-item">
             <strong>Loan Product</strong>

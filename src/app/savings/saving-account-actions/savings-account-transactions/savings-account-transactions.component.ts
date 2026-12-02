@@ -248,8 +248,269 @@ export class SavingsAccountTransactionsComponent implements OnInit {
    * Method to print transaction receipt.
    */
   printReceipt() {
-    window.print();
+    const formData = this.savingAccountTransactionForm.getRawValue();
+
+    const paymentType = this.paymentTypeOptions?.find(
+      (pt) => pt.id === Number(formData.paymentTypeId)
+    );
+
+    const transactionDate = formData.transactionDate instanceof Date
+      ? this.dateUtils.formatDate(formData.transactionDate, this.settingsService.dateFormat)
+      : formData.transactionDate;
+
+    const escapeHtml = (value: any): string =>
+      String(value ?? '').replace(/[&<>"']/g, (char) => {
+        const entities: Record<string, string> = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        };
+        return entities[char];
+      });
+
+    // Format the amount nicely (e.g., 5,000.00)
+    const formatAmount = (val: any) => {
+      const num = Number(val);
+      if (isNaN(num)) return val;
+      return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+
+    // Filter out raw API noise from the reference details
+    const excludeKeys = ['resourceId', 'clientId', 'officeId', 'savingsId'];
+
+    const responseRows = Object.entries(this.transactionResponse || {})
+      .filter(([key, value]) =>
+        value !== null &&
+        typeof value !== 'object' &&
+        !excludeKeys.includes(key)
+      )
+      .map(([key, value]) => {
+        // Convert camelCase to Title Case (e.g. transactionRef -> Transaction Ref)
+        const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
+        return `
+      <tr>
+        <td class="label">${escapeHtml(label)}</td>
+        <td class="value">${escapeHtml(value)}</td>
+      </tr>
+    `}).join('');
+
+    const paymentDetails = [
+      ['Account Number', formData.accountNumber],
+      ['Cheque Number', formData.checkNumber],
+      ['Routing Code', formData.routingCode],
+      ['Receipt Number', formData.receiptNumber],
+      ['Bank Number', formData.bankNumber]
+    ]
+      .filter(([, value]) => value)
+      .map(([label, value]) => `
+    <tr>
+      <td class="label">${escapeHtml(label)}</td>
+      <td class="value">${escapeHtml(value)}</td>
+    </tr>
+  `).join('');
+
+    const receiptHtml = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <title>Savings Transaction Receipt</title>
+      <style>
+        /* Removes browser headers and footers (URLs, dates, page numbers) */
+        @page { margin: 0; }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+          padding: 40px;
+          color: #333;
+          background: #fff;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .receipt-container {
+          max-width: 600px;
+          margin: 0 auto;
+          border: 1px solid #e0e0e0;
+          border-top: 6px solid #1a5fb4;
+          padding: 40px;
+          border-radius: 4px;
+        }
+
+        .header {
+          text-align: center;
+          margin-bottom: 30px;
+          border-bottom: 2px solid #f0f0f0;
+          padding-bottom: 20px;
+        }
+
+        .header h2 {
+          margin: 0;
+          font-size: 24px;
+          color: #111;
+          letter-spacing: 0.5px;
+        }
+
+        .header .subtitle {
+          margin: 5px 0 0;
+          font-size: 14px;
+          color: #666;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+
+        .amount-section {
+          text-align: center;
+          margin: 30px 0;
+        }
+
+        .amount-section .amount {
+          font-size: 36px;
+          font-weight: bold;
+          color: #1a5fb4;
+        }
+
+        .amount-section .currency {
+          font-size: 16px;
+          color: #666;
+          display: block;
+          margin-bottom: 5px;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-bottom: 30px;
+        }
+
+        td {
+          padding: 12px 0;
+          border-bottom: 1px dashed #e0e0e0;
+          font-size: 14px;
+          vertical-align: top;
+        }
+
+        td.label {
+          font-weight: 600;
+          color: #555;
+          width: 45%;
+        }
+
+        td.value {
+          color: #111;
+          text-align: right;
+        }
+
+        .section-title {
+          font-size: 14px;
+          text-transform: uppercase;
+          color: #888;
+          letter-spacing: 1px;
+          margin: 30px 0 10px;
+          border-bottom: 1px solid #e0e0e0;
+          padding-bottom: 5px;
+        }
+
+        .footer {
+          text-align: center;
+          margin-top: 40px;
+          padding-top: 20px;
+          border-top: 2px solid #f0f0f0;
+          font-size: 12px;
+          color: #888;
+        }
+
+        .footer p {
+          margin: 4px 0;
+        }
+      </style>
+    </head>
+
+    <body>
+      <div class="receipt-container">
+
+        <div class="header">
+          <h2>Transaction Receipt</h2>
+          <p class="subtitle">${escapeHtml(this.transactionCommand)}</p>
+        </div>
+
+        <div class="amount-section">
+          <span class="currency">Amount</span>
+          <div class="amount">${escapeHtml(formatAmount(formData.transactionAmount))}</div>
+        </div>
+
+        <table>
+          <tr>
+            <td class="label">Transaction Date</td>
+            <td class="value">${escapeHtml(transactionDate)}</td>
+          </tr>
+          <tr>
+             <td class="label">Transaction ID</td>
+             <td class="value">${escapeHtml(this.transactionResponse?.resourceId)}</td>
+          </tr>
+          <tr>
+            <td class="label">Account ID</td>
+            <td class="value">${escapeHtml(this.savingAccountId)}</td>
+          </tr>
+          <tr>
+            <td class="label">Payment Type</td>
+            <td class="value">${escapeHtml(paymentType?.name || '-')}</td>
+          </tr>
+          ${formData.note ? `
+          <tr>
+            <td class="label">Note</td>
+            <td class="value">${escapeHtml(formData.note)}</td>
+          </tr>
+          ` : ''}
+          ${paymentDetails}
+        </table>
+
+        ${
+      responseRows
+        ? `
+          <div class="section-title">Reference Details</div>
+          <table>${responseRows}</table>
+        `
+        : ''
+    }
+
+        <div class="footer">
+          <p><strong>Thank you for your business.</strong></p>
+          <p>This is a system-generated receipt. No signature is required.</p>
+          <p>Printed on ${new Date().toLocaleString()}</p>
+        </div>
+
+      </div>
+    </body>
+  </html>
+  `;
+
+    const blob = new Blob([receiptHtml], { type: 'text/html' });
+    const blobUrl = URL.createObjectURL(blob);
+
+    const printWindow = window.open(blobUrl, '_blank');
+
+    if (!printWindow) {
+      URL.revokeObjectURL(blobUrl);
+      return;
+    }
+
+    printWindow.onload = () => {
+      printWindow.focus();
+      printWindow.print();
+
+      printWindow.onafterprint = () => {
+        printWindow.close();
+        URL.revokeObjectURL(blobUrl);
+      };
+    };
   }
+
 
   /**
    * Method to submit the transaction details.
