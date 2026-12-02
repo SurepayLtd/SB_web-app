@@ -146,32 +146,32 @@ export class LoginComponent implements OnInit {
     });
 
     // Load version info for table
-    this.versionService
-      .getBackendInfo()
-      .pipe(take(1))
-      .subscribe(
-        (info: any) => {
-          this.versions = {
-            tenant: this.settingsService.tenantIdentifier,
-            mifos: info?.mifos || info?.mifosX || info?.mifos_x || info?.version || environment.version,
-            fineract:
-              typeof info?.fineract === 'object' && info?.fineract !== null
-                ? { version: info.fineract.version }
-                : typeof info?.fineract === 'string'
-                  ? { version: info.fineract }
-                  : info?.fineractX || info?.fineract_x
-                    ? { version: info.fineractX || info.fineract_x }
-                    : { version: info?.git?.build?.version }
-          };
-        },
-        () => {
-          this.versions = {
-            tenant: this.settingsService.tenantIdentifier,
-            mifos: environment.version,
-            fineract: { version: '' }
-          };
-        }
-      );
+    // this.versionService
+    //   .getBackendInfo()
+    //   .pipe(take(1))
+    //   .subscribe(
+    //     (info: any) => {
+    //       this.versions = {
+    //         tenant: this.settingsService.tenantIdentifier,
+    //         mifos: info?.mifos || info?.mifosX || info?.mifos_x || info?.version || environment.version,
+    //         fineract:
+    //           typeof info?.fineract === 'object' && info?.fineract !== null
+    //             ? { version: info.fineract.version }
+    //             : typeof info?.fineract === 'string'
+    //               ? { version: info.fineract }
+    //               : info?.fineractX || info?.fineract_x
+    //                 ? { version: info.fineractX || info.fineract_x }
+    //                 : { version: info?.git?.build?.version }
+    //       };
+    //     },
+    //     () => {
+    //       this.versions = {
+    //         tenant: this.settingsService.tenantIdentifier,
+    //         mifos: environment.version,
+    //         fineract: { version: '' }
+    //       };
+    //     }
+    //   );
     this.server = this.settingsService.server;
   }
 
@@ -202,19 +202,19 @@ export class LoginComponent implements OnInit {
     // a deployment that registers tenants through the API does not have to also list them in the
     // environment as well. Without that feature the second list is empty and this is the configured
     // list unchanged.
-    const configured: string[] = environment.fineractPlatformTenantIds.split(',');
-    const known: string[] = this.settingsService.tenantIdentifiers ?? [];
-    const tenantIds = [
-      ...new Set([
-        ...configured,
-        ...known
-      ])
-    ]
-      .map((id: string) => id.trim())
-      .filter((id: string) => id.length > 0);
-    if (tenantIds.length === 0 || (tenantIds.length === 1 && tenantIds[0] === 'default')) {
-      return false;
-    }
+    // const configured: string[] = environment.fineractPlatformTenantIds.split(',');
+    // const known: string[] = this.settingsService.tenantIdentifiers ?? [];
+    // const tenantIds = [
+    //   ...new Set([
+    //     ...configured,
+    //     ...known
+    //   ])
+    // ]
+    //   .map((id: string) => id.trim())
+    //   .filter((id: string) => id.length > 0);
+    // if (tenantIds.length === 0 || (tenantIds.length === 1 && tenantIds[0] === 'default')) {
+    //   return false;
+    // }
     return true;
   }
 
