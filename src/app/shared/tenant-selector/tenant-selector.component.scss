@@ -7,3 +7,14 @@
  */
 // Styles are now controlled by parent component (login-form)
 // to ensure consistency with other form fields
+
+:host ::ng-deep #tenant-selector {
+  .mat-mdc-text-field-wrapper,
+  .mdc-text-field--filled {
+    background-color: #fff !important;
+  }
+
+  .mat-mdc-form-field-focus-overlay {
+    background-color: transparent !important;
+  }
+}

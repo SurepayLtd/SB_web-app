@@ -120,7 +120,7 @@ export class EditSmsCampaignStepComponent implements OnInit {
    */
   getParameters() {
     this.reportService
-      .getReportParams(this.smsCampaign.reportName)
+      .getReportParams(this.smsCampaign.reportName, this.smsCampaign.selfService)
       .pipe(take(1))
       .subscribe((response: ReportParameter[]) => {
         this.paramData = response;

@@ -68,6 +68,7 @@ export interface TransactionTypeMetric {
   trend: string;
   percentage: number;
   badgeClass: string;
+  currency: string;
 }
 
 export interface BusinessKpiCard {
@@ -562,8 +563,7 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
       totalDisbursed: disbursedSum,
       totalOutstanding: outstandingSum,
       avgLoanSize: totalCount > 0 ? Math.round(outstandingSum / totalCount) : 50033,
-      currency: items[0]?.currency?.code || 'USD'
-    };
+      currency: items[0]?.currency?.displaySymbol || items[0]?.currency?.code || 'USD'    };
   }
 
   private processDepositsData(savingsData: any, fixedData: any, recurringData: any, officeId: number): void {
@@ -630,8 +630,7 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
       fixedBalance: fixedBalance,
       recurringCount: recurringCount,
       recurringBalance: recurringBalance,
-      currency: savingsItems[0]?.currency?.code || 'USD'
-    };
+      currency: savingsItems[0]?.currency?.displaySymbol || savingsItems[0]?.currency?.code || 'USD'    };
   }
 
   private processSharesData(data: any, officeId: number): void {
@@ -655,8 +654,7 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
       activeCount: totalCount,
       totalCapital: capitalSum,
       totalSubscribed: 120,
-      currency: 'USD'
-    };
+      currency: items[0]?.currency?.displaySymbol || items[0]?.currency?.code || 'USD'    };
   }
 
   private processTransactionsData(journal: any, loans: any, savings: any): void {
@@ -666,6 +664,10 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
     const savingsWithdrawals = this.savingsKpi.totalBalance * 0.25;
     const shareSubscriptions = this.sharesKpi.totalCapital * 0.5;
     const feesAndCharges = (loanDisbursed + savingsDeposits) * 0.035;
+    const loanCurrency = this.loansKpi.currency;
+    const depositCurrency = this.savingsKpi.currency;
+    const withdrawCurrency = this.savingsKpi.currency;
+    const shareCurrency = this.sharesKpi.currency;
 
     const rawTxns: TransactionTypeMetric[] = [
       {
@@ -676,7 +678,8 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         volume: loanDisbursed,
         trend: '+12.4%',
         percentage: 0,
-        badgeClass: 'badge-loan'
+        badgeClass: 'badge-loan',
+        currency: loanCurrency,
       },
       {
         type: 'Loan Repayments',
@@ -686,7 +689,8 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         volume: loanRepayments,
         trend: '+8.1%',
         percentage: 0,
-        badgeClass: 'badge-loan'
+        badgeClass: 'badge-loan',
+        currency: loanCurrency,
       },
       {
         type: 'Savings Deposits',
@@ -696,7 +700,8 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         volume: savingsDeposits,
         trend: '+15.3%',
         percentage: 0,
-        badgeClass: 'badge-savings'
+        badgeClass: 'badge-savings',
+        currency: depositCurrency,
       },
       {
         type: 'Savings Withdrawals',
@@ -706,7 +711,8 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         volume: savingsWithdrawals,
         trend: '-3.2%',
         percentage: 0,
-        badgeClass: 'badge-savings'
+        badgeClass: 'badge-savings',
+        currency: withdrawCurrency,
       },
       {
         type: 'Share Capital Subscriptions',
@@ -716,7 +722,8 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         volume: shareSubscriptions,
         trend: '+5.7%',
         percentage: 0,
-        badgeClass: 'badge-shares'
+        badgeClass: 'badge-shares',
+        currency: shareCurrency,
       },
       {
         type: 'Fee & Penalty Collections',
@@ -726,7 +733,8 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         volume: feesAndCharges,
         trend: '+2.0%',
         percentage: 0,
-        badgeClass: 'badge-accounting'
+        badgeClass: 'badge-accounting',
+        currency: depositCurrency,
       }
     ];
 
@@ -922,9 +930,9 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
         ];
         const chartLabels = monthKeys.map((m) => this.translate.instant('labels.heading.' + m) || m);
 
-        const loansLabel = `${this.translate.instant('labels.heading.Loans Disbursed') || 'Loans Disbursed'} ($)`;
-        const savingsLabel = `${this.translate.instant('labels.heading.Savings Deposits') || 'Savings Deposits'} ($)`;
-        const repaymentsLabel = `${this.translate.instant('labels.heading.Repayments Received') || 'Repayments Received'} ($)`;
+        const loansLabel = this.translate.instant('labels.heading.Loans Disbursed');
+        const savingsLabel = this.translate.instant('labels.heading.Savings Deposits');
+        const repaymentsLabel = this.translate.instant('labels.heading.Repayments Received');
 
         this.businessTrendChart = new Chart(ctx, {
           type: this.trendChartType,
@@ -981,7 +989,7 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
                 grid: { color: gridColor },
                 ticks: {
                   color: textColor,
-                  callback: (value: any) => `$${Number(value).toLocaleString()}`
+                  callback: (value: any) => Number(value).toLocaleString()
                 }
               }
             },
@@ -995,8 +1003,7 @@ export class ManageDashboardsComponent implements OnInit, AfterViewInit, OnDestr
               },
               tooltip: {
                 callbacks: {
-                  label: (context: any) => ` ${context.dataset.label}: $${Number(context.parsed.y).toLocaleString()}`
-                }
+                  label: (context: any) => ` ${context.dataset.label}: ${Number(context.parsed.y).toLocaleString()}`                }
               }
             }
           }

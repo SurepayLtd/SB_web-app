@@ -8,7 +8,9 @@
 
 /** Angular Imports */
 import { Injectable, inject } from '@angular/core';
-import { ActivatedRouteSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, Resolve } from '@angular/router';
+import { Report } from 'app/reports/reports.component';
+
 
 /** rxjs Imports */
 import { Observable } from 'rxjs';
@@ -23,11 +25,16 @@ import { ReportsService } from '../reports.service';
 export class RunReportResolver {
   private reportsService = inject(ReportsService);
 
-  /**
-   * Returns the report parameters data.
-   * @returns {Observable<any>}
-   */
   resolve(route: ActivatedRouteSnapshot): Observable<any> {
-    return this.reportsService.getReportParams(route.params['name']);
+    const reportName = route.params['name'];
+
+    const reports = route.parent?.data['reports'] as Report[];
+    const report = reports?.find((item) => item.reportName === reportName);
+
+    if (!report) {
+      throw new Error(`Report '${reportName}' was not found.`);
+    }
+
+    return this.reportsService.getReportParams(reportName, report.selfService);
   }
 }
