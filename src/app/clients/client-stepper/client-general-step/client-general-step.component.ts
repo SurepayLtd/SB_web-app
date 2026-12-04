@@ -26,17 +26,17 @@ import { Dates } from 'app/core/utils/dates';
 import { LegalFormId } from 'app/clients/models/legal-form.enum';
 import { ExternalNationalIdService } from 'app/clients/services/external-national-id.service';
 import { COUNTRY_CALLING_CODES, composeMobileNumber } from 'app/clients/utils/country-calling-code.util';
-import { environment } from 'environments/environment';
 
 /** Custom Services */
 import { SettingsService } from 'app/settings/settings.service';
-import { SystemService } from '../../../system/system.service';
 import { MatDivider } from '@angular/material/divider';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatStepperPrevious, MatStepperNext } from '@angular/material/stepper';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
+import { environment } from '../../../../environments/environment';
+import { SystemService } from 'app/system/system.service';
 
 /**
  * Create Client Component
@@ -107,13 +107,7 @@ export class ClientGeneralStepComponent implements OnInit {
   /** Country calling code options for the mobile number. */
   countryCallingCodes = COUNTRY_CALLING_CODES;
 
-  /**
-   * @param {FormBuilder} formBuilder Form Builder
-   * @param {Dates} dateUtils Date Utils
-   * @param {SettingsService} settingsService Setting service
-   * @param {ClientsService} clientService Client service
-   * @param configurationService
-   */
+
   constructor() {
     this.setClientForm();
   }

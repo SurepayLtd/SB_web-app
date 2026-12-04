@@ -8,13 +8,15 @@
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LottieComponent, AnimationOptions } from 'ngx-lottie';
+import { AnimationItem } from 'lottie-web';
 
 @Component({
   selector: 'mifosx-loader',
   imports: [LottieComponent],
   template: `
     <div class="mifosx-loader-container">
-      <ng-lottie [options]="options" width="250px" height="250px"></ng-lottie>
+      <ng-lottie [options]="options" width="250px" height="250px" (animationCreated)="onAnimationCreated($event)"
+      ></ng-lottie>
     </div>
   `,
   styles: [
@@ -35,4 +37,7 @@ export class LoaderComponent {
   options: AnimationOptions = {
     path: '/assets/loading_animation.json'
   };
+  onAnimationCreated(animation: AnimationItem): void {
+    animation.setSpeed(0.4);
+  }
 }

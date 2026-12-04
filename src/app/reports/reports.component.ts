@@ -22,11 +22,12 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 
-interface Report {
+export interface Report {
   id: number;
   reportName: string;
   reportType: string;
   reportCategory: string;
+  selfService: boolean;
 }
 
 interface ReportGroup {
@@ -286,6 +287,16 @@ export class ReportsComponent implements OnInit {
     return this.collapsedGroups.has(categoryKey);
   }
 
+  getGroupContentId(categoryKey: string, index?: number): string {
+    const slug = (categoryKey || '')
+      .toLowerCase()
+      .replace(/^labels?\.text\./, '')
+      .replace(/[^a-z0-9_-]+/g, '-')
+      .replace(/^-|-$/g, '');
+    const base = slug || 'default';
+    return index !== undefined ? `report-group-${base}-${index}` : `report-group-${base}`;
+  }
+
   /* ── Internals ────────────────────────────────────────────── */
 
   private recompute(): void {
@@ -322,9 +333,9 @@ export class ReportsComponent implements OnInit {
     });
     this.paginatedGroups = Array.from(groupsMap.entries()).map(
       ([
-        categoryKey,
-        reports
-      ]) => ({
+         categoryKey,
+         reports
+       ]) => ({
         category: reports[0]?.reportCategory ?? '',
         categoryKey,
         reports,

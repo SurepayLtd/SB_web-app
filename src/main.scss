@@ -639,6 +639,19 @@
 .mat-mdc-form-field {
   margin-bottom: 16px;
 
+  .mat-mdc-text-field-wrapper.mdc-text-field--filled {
+    background-color: #ffffff;
+    border-radius: 6px;
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled):hover {
+    background-color: #f8fafc;
+  }
+
+  .mat-mdc-form-field-focus-overlay {
+    background-color: transparent;
+  }
+
   .mat-mdc-input-element::placeholder {
     font-size: 14px !important;
     color: #999 !important;

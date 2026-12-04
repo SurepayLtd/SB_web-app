@@ -274,7 +274,7 @@
 
       <mat-form-field class="mobile-number-field">
         <mat-label>{{ 'labels.inputs.Mobile No' | translate }}</mat-label>
-        <input matInput type="tel" formControlName="mobileNo" maxlength="12" placeholder="2567********" required />
+        <input matInput type="tel" formControlName="mobileNo" maxlength="9" placeholder="7********" required />
         @if (createClientForm.controls.mobileNo.hasError('required')) {
           <mat-error>
             {{ 'labels.inputs.Mobile No' | translate }}

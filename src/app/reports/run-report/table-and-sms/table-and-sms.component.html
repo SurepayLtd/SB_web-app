@@ -58,7 +58,7 @@
                   @if (isDecimal(i)) {
                     <span>{{ toDecimal(param.row[i]) }}</span>
                   } @else {
-                    <span>{{ formatValue(param.row[i], i) }}</span>
+                    <span>{{ param.row[i] }}</span>
                   }
                 </td>
               </ng-container>

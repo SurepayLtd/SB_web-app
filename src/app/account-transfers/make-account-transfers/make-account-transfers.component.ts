@@ -154,6 +154,7 @@ export class MakeAccountTransfersComponent implements OnInit, AfterViewInit {
           this.accountTransferTemplateData?.fromAccount?.availableBalance ??
           this.accountTransferTemplateData?.fromAccount?.summary?.accountBalance ??
           this.accountTransferTemplateData?.fromAccount?.balance ??
+          this.accountTransferTemplateData?.fromAccount?.amtForTransfer ??
           0;
         this.balance = typeof navigationBalance === 'number' ? navigationBalance : templateBalance;
         break;

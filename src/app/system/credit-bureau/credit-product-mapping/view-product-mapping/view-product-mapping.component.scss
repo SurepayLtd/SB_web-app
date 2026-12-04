@@ -1,10 +1,93 @@
-.detail-item {
-  flex: 0 1 calc(45% - 24px);
-  min-width: 0;
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.mapping-details-page {
+  padding: 24px;
+  box-sizing: border-box;
 }
 
-@media (max-width: 599px) {
-  .detail-item {
-    flex-basis: 100%;
+/* ---------------- Heading row ---------------- */
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+
+  .page-heading-text {
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .page-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button fa-icon {
+      margin-right: 6px;
+    }
+  }
+}
+
+.text-muted {
+  color: var(--mdc-theme-text-secondary, #6b7280);
+  font-size: 13px;
+}
+
+/* ---------------- Card ---------------- */
+.mapping-details-card {
+  mat-card-content {
+    padding: 24px;
+  }
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------------- Details grid ---------------- */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px 24px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mdc-theme-text-secondary, #6b7280);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    word-break: break-word;
   }
 }

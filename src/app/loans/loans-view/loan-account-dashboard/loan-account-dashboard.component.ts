@@ -133,8 +133,8 @@ export class LoanAccountDashboardComponent implements OnInit, AfterViewInit, OnD
     this.interestCharged = this.loanData.summary?.interestCharged || 0;
     this.totalOverdue = this.loanData.summary?.totalOverdue || 0;
     this.totalExpected = this.loanData.summary?.totalExpectedRepayment || 0;
-    this.currencyCode = this.loanData.currency?.code || 'USD';
-    this.currencySymbol = this.loanData.currency?.displaySymbol || '$';
+    this.currencyCode = this.loanData.currency?.code || this.loanData.currency?.currencyCode || 'USD';
+    this.currencySymbol = this.loanData.currency?.displaySymbol || this.loanData.currency?.currencyDisplaySymbol ||'$';
 
     if (this.totalExpected === 0) {
       this.progressPercentage = 0;

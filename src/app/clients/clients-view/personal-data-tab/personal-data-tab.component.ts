@@ -20,7 +20,6 @@ import { MatDialog } from '@angular/material/dialog';
 
 /** Custom Imports */
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
-import { DateFormatPipe } from '../../../pipes/date-format.pipe';
 import { LegalFormId } from 'app/clients/models/legal-form.enum';
 import { ClientsService, ClientIdentifierPayload } from 'app/clients/clients.service';
 import { MatIcon } from '@angular/material/icon';
@@ -28,7 +27,6 @@ import { ReportsService } from 'app/reports/reports.service';
 import { SettingsService } from 'app/settings/settings.service';
 import { AlertService } from 'app/core/alert/alert.service';
 import { SystemService } from 'app/system/system.service';
-import { environment } from 'environments/environment';
 import { DocumentPreviewService } from 'app/shared/services/document-preview.service';
 import { EMPTY, Observable, Subject, of, forkJoin } from 'rxjs';
 import { catchError, finalize, map, takeUntil, timeout } from 'rxjs/operators';
@@ -50,6 +48,8 @@ import { PersonProductionPersonalDataComponent } from './person-production-perso
 import { EntityProductionPersonalDataComponent } from './entity-production-personal-data/entity-production-personal-data.component';
 import { IdentitiesTabComponent } from '../identities-tab/identities-tab.component';
 import { DocumentsTabComponent } from '../documents-tab/documents-tab.component';
+import { DateFormatPipe } from '@pipes/date-format.pipe';
+import { environment } from '../../../../environments/environment';
 
 /** Interfaces */
 interface ClientViewData {
@@ -65,6 +65,8 @@ interface ClientViewData {
   fullname?: string;
   displayName?: string;
   mobileNo?: string;
+  ninNumber?: string;
+  cardNumber?: string;
   emailAddress?: string;
   dateOfBirth?: number[];
   gender?: { id: number; name: string; active?: boolean };

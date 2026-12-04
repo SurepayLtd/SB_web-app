@@ -140,8 +140,8 @@ export class SavingsAccountDashboardComponent implements OnInit, AfterViewInit, 
     this.totalDeposits = summary.totalDeposits || 0;
     this.totalWithdrawals = summary.totalWithdrawals || 0;
     this.interestEarned = summary.totalInterestEarned || 0;
-    this.currencyCode = this.savingsAccountData.currency?.code || 'USD';
-    this.currencySymbol = this.savingsAccountData.currency?.displaySymbol || '$';
+    this.currencyCode = this.savingsAccountData.currency?.code || this.savingsAccountData.currency?.currencyCode || 'USD';
+    this.currencySymbol = this.savingsAccountData.currency?.displaySymbol || this.savingsAccountData.currency?.currencyDisplaySymbol || '$';
     this.accountNo = this.savingsAccountData.accountNo || '';
     this.productName = this.savingsAccountData.savingsProductName || '';
     this.interestRate = this.savingsAccountData.nominalAnnualInterestRate || 0;

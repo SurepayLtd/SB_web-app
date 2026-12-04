@@ -43,8 +43,7 @@ export class CreditBureauOrganisationResolver implements Resolve<boolean> {
           return throwError(() => new Error('Organisation Credit Bureau ID was not returned.'));
         }
 
-        return this.systemService
-          .getCreditBureauLoanProductMapping(organisationCreditBureauId)
+        return this.systemService.getCreditBureauLoanProductMapping(organisationCreditBureauId)
           .pipe(map((mappings: any[]) => ({ organisation, mappings: mappings || [], organisationCreditBureauId })));
       })
     );

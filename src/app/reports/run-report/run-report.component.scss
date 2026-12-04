@@ -313,26 +313,26 @@
   }
 
   ::ng-deep
-    .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
-    .mdc-notched-outline
-    .mdc-notched-outline__leading,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
+  .mdc-notched-outline
+  .mdc-notched-outline__leading,
   ::ng-deep
-    .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
-    .mdc-notched-outline
-    .mdc-notched-outline__notch,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
+  .mdc-notched-outline
+  .mdc-notched-outline__notch,
   ::ng-deep
-    .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
-    .mdc-notched-outline
-    .mdc-notched-outline__trailing {
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
+  .mdc-notched-outline
+  .mdc-notched-outline__trailing {
     border-color: var(--rr-border-strong);
   }
 
   ::ng-deep .mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-notched-outline .mdc-notched-outline__leading,
   ::ng-deep .mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-notched-outline .mdc-notched-outline__notch,
   ::ng-deep
-    .mdc-text-field--focused:not(.mdc-text-field--disabled)
-    .mdc-notched-outline
-    .mdc-notched-outline__trailing {
+  .mdc-text-field--focused:not(.mdc-text-field--disabled)
+  .mdc-notched-outline
+  .mdc-notched-outline__trailing {
     border-color: var(--rr-blue-700);
   }
 

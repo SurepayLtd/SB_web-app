@@ -186,7 +186,7 @@ export class SmsCampaignStepComponent implements OnInit {
         if (value) {
           const report = this.businessRules.find((rule: any) => rule.reportId === value);
           this.reportService
-            .getReportParams(report.reportName)
+            .getReportParams(report.reportName, report.selfService)
             .pipe(take(1))
             .subscribe((response: ReportParameter[]) => {
               this.paramData = { response, reportName: report.reportName };

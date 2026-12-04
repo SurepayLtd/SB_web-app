@@ -109,6 +109,18 @@
               <span class="value">{{ clientViewData.dateOfBirth | dateFormat }}</span>
             </div>
           }
+          @if (clientViewData.ninNumber) {
+            <div class="data-item">
+              <span class="label">{{ 'labels.inputs.NIN Number' | translate }}</span>
+              <span class="value">{{ clientViewData.ninNumber }}</span>
+            </div>
+          }
+          @if (clientViewData.cardNumber) {
+            <div class="data-item">
+              <span class="label">{{ 'labels.inputs.Card Number' | translate }}</span>
+              <span class="value">{{ clientViewData.cardNumber }}</span>
+            </div>
+          }
           @if (clientViewData.gender) {
             <div class="data-item">
               <span class="label">{{ 'labels.inputs.Gender' | translate }}</span>

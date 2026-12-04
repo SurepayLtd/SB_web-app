@@ -41,10 +41,10 @@ const FILTER_PAGE_SIZE = 100;
 /** How many pages of the full result set are fetched concurrently. */
 const MAX_PARALLEL_REQUESTS = 6;
 
-type Severity = 'active' | 'pending' | 'closed' | 'rejected' | 'neutral';
+type Severity = 'active' | 'pending' | 'closed' | 'rejected' | 'neutral' | 'crb-pending';
 
 /** Status buckets offered by the list's status filter, aligned with the row severity classes. */
-export type StatusFilterKey = 'active' | 'pending' | 'closed' | 'rejected';
+export type StatusFilterKey = 'active' | 'pending' | 'closed' | 'rejected' | 'crb-pending' ;
 
 @Component({
   selector: 'mifosx-clients',
@@ -104,6 +104,7 @@ export class ClientsComponent implements OnInit, OnDestroy {
     ) {
       return 'pending';
     }
+    if (code === 'clientStatusType.crb.pending') return 'crb-pending';
     if (code === 'clientStatusType.closed' || code === 'clientStatusType.withdraw') return 'closed';
     if (code === 'clientStatusType.rejected') return 'rejected';
     return 'neutral';
@@ -176,7 +177,8 @@ export class ClientsComponent implements OnInit, OnDestroy {
     { key: 'active', labelKey: 'labels.status.Active' },
     { key: 'pending', labelKey: 'labels.status.Pending' },
     { key: 'closed', labelKey: 'labels.status.Closed' },
-    { key: 'rejected', labelKey: 'labels.status.Rejected' }
+    { key: 'rejected', labelKey: 'labels.status.Rejected' },
+    { key: 'crb-pending', labelKey: 'labels.status.Crb Pending' }
   ];
 
   /** Status buckets currently selected; empty means no status filter. */

@@ -731,6 +731,7 @@ const routes: Routes = [
             },
             {
               path: ':creditBureauId/organisations',
+              runGuardsAndResolvers: 'always',
               resolve: {
                 pageData: CreditBureauOrganisationResolver
               },
