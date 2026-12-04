@@ -1,72 +1,68 @@
-<div class="container">
+<!--
+  Copyright since 2025 Mifos Initiative
 
-  <div fxLayout="row" fxLayoutAlign="space-between center">
-    <div>
-      <h3>Credit Bureau Providers</h3>
-      <p class="description">
-        Select a credit bureau provider to manage its organisations
-        and loan product mappings.
-      </p>
-    </div>
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+<div class="credit-bureau-page">
+
+  <div class="page-header">
+    <h3>Credit Bureau Providers</h3>
+    <p class="description">
+      Select a credit bureau provider to manage its organisations
+      and loan product mappings.
+    </p>
   </div>
 
-  <div fxLayout="row wrap" fxLayoutGap="16px" fxLayoutAlign="start stretch">
-
-    <div *ngFor="let creditBureau of creditBureauProviders" fxFlex="0 1 calc(33.333% - 16px)" fxFlex.lt-md="0 1 calc(50% - 16px)" fxFlex.lt-sm="100%">
-
-      <mat-card class="credit-bureau-card clickable-card" (click)="viewOrganisations(creditBureau)"
-        tabindex="0" role="button" (keydown.enter)="viewOrganisations(creditBureau)"
-        (keydown.space)="viewOrganisations(creditBureau); $event.preventDefault()">
+  <div class="credit-bureau-grid">
+    @for (creditBureau of creditBureauProviders; track $index) {
+      <mat-card
+        class="credit-bureau-card clickable-card"
+        (click)="viewOrganisations(creditBureau)"
+        tabindex="0"
+        role="button"
+        (keydown.enter)="viewOrganisations(creditBureau)"
+        (keydown.space)="viewOrganisations(creditBureau);
+        $event.preventDefault()"
+      >
 
         <mat-card-content>
 
-          <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
-
-            <div fxFlex>
+          <div class="card-head">
+            <div class="card-title-block">
               <h3>{{ creditBureau.creditBureauName }}</h3>
-
-              <span class="text-muted">
-                {{ creditBureau.implementationKey }}
-              </span>
+              <span class="text-muted">{{ creditBureau.implementationKey }}</span>
             </div>
-
             <mat-icon color="primary">chevron_right</mat-icon>
-
           </div>
 
-          <mat-divider class="m-t-16 m-b-16"></mat-divider>
+          <mat-divider class="card-divider"></mat-divider>
 
-          <div fxLayout="row" fxLayoutAlign="space-between center">
-
-            <span>
+          <div class="card-foot">
+            <span class="card-country">
               <mat-icon inline>public</mat-icon>
               {{ creditBureau.country }}
             </span>
-
-            <span class="text-muted">
+            <span class="text-muted card-summary">
               {{ creditBureau.creditBureauSummary }}
             </span>
-
           </div>
 
         </mat-card-content>
-
       </mat-card>
+    }
+  </div>
 
+  @if (creditBureauProviders.length === 0) {
+    <div class="empty-state">
+      <mat-icon>account_balance</mat-icon>
+      <h3>No Credit Bureau Providers Found</h3>
+      <p class="text-muted">
+        There are currently no credit bureau providers configured.
+      </p>
     </div>
-
-  </div>
-
-  <div *ngIf="creditBureauProviders.length === 0" fxLayout="column" fxLayoutAlign="center center" class="m-t-32">
-
-    <mat-icon>account_balance</mat-icon>
-
-    <h3>No Credit Bureau Providers Found</h3>
-
-    <p class="text-muted">
-      There are currently no credit bureau providers configured.
-    </p>
-
-  </div>
+  }
 
 </div>

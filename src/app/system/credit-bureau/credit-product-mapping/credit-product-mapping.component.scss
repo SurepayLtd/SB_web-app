@@ -1,0 +1,80 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.mapping-form-page {
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ---------------- Heading ---------------- */
+.page-heading {
+  margin-bottom: 16px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.text-muted {
+  color: var(--mdc-theme-text-secondary, #6b7280);
+  font-size: 13px;
+}
+
+/* ---------------- Card ---------------- */
+.mapping-form-card {
+  padding: 0;
+
+  mat-card-content {
+    padding: 24px;
+  }
+}
+
+/* ---------------- Rows ---------------- */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  &--two > .form-field {
+    flex: 1 1 240px;   /* wraps to a single column on narrow screens */
+    min-width: 0;
+  }
+}
+
+.form-field {
+  width: 100%;
+}
+
+/* ---------------- Checkboxes ---------------- */
+.checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+
+  mat-checkbox {
+    margin: 0;
+  }
+}
+
+/* ---------------- Actions ---------------- */
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px 24px;
+}

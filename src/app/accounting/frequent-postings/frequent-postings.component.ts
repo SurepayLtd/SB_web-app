@@ -1,21 +1,53 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /** Angular Imports */
-import { Component, OnInit } from '@angular/core';
-import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormArray } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import {
+  UntypedFormGroup,
+  UntypedFormBuilder,
+  Validators,
+  UntypedFormArray,
+  ReactiveFormsModule
+} from '@angular/forms';
+import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 
 /** Custom Services */
 import { AccountingService } from '../accounting.service';
 import { SettingsService } from 'app/settings/settings.service';
 import { Dates } from 'app/core/utils/dates';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 /**
  * Frequent Postings component.
  */
 @Component({
   selector: 'mifosx-frequent-postings',
   templateUrl: './frequent-postings.component.html',
-  styleUrls: ['./frequent-postings.component.scss']
+  styleUrls: ['./frequent-postings.component.scss'],
+  imports: [
+    ...STANDALONE_SHARED_IMPORTS,
+    MatIconButton,
+    FaIconComponent,
+    CdkTextareaAutosize
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FrequentPostingsComponent implements OnInit {
+  private formBuilder = inject(UntypedFormBuilder);
+  private accountingService = inject(AccountingService);
+  private settingsService = inject(SettingsService);
+  private dateUtils = inject(Dates);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
   /** Minimum transaction date allowed. */
   minDate = new Date(2000, 0, 1);
   /** Maximum transaction date allowed. */
@@ -39,22 +71,8 @@ export class FrequentPostingsComponent implements OnInit {
   /** True if multiple debit entries are allowed. */
   allowMultipleDebitEntries: boolean;
 
-  /**
-   * Retrieves the offices, accounting rules, currencies and payment types data from `resolve`.
-   * @param {FormBuilder} formBuilder Form Builder.
-   * @param {AccountingService} accountingService Accounting Service.
-   * @param {SettingsService} settingsService Settings Service.
-   * @param {ActivatedRoute} route Activated Route.
-   * @param {Router} router Router for navigation.
-   */
-  constructor(
-    private formBuilder: UntypedFormBuilder,
-    private accountingService: AccountingService,
-    private settingsService: SettingsService,
-    private dateUtils: Dates,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {
+
+  constructor() {
     this.route.data.subscribe((data: { offices: any; accountingRules: any; currencies: any; paymentTypes: any }) => {
       this.officeData = data.offices;
       this.accountingRuleData = data.accountingRules;
@@ -131,16 +149,36 @@ export class FrequentPostingsComponent implements OnInit {
    * @returns {FormGroup} Affected gl entry form.
    */
   createAffectedGLEntryForm(): UntypedFormGroup {
-    return this.formBuilder.group({
+    const group = this.formBuilder.group({
       glAccountId: [
         '',
         Validators.required
       ],
+      glAccountName: [''],
       amount: [
         '',
-        Validators.required
+        [
+          Validators.required,
+          Validators.min(1)
+        ]
       ]
     });
+
+    // Pick GL Name
+    group.get('glAccountId')?.valueChanges.subscribe((id) => {
+      const accounts = this.accountingRuleData?.flatMap((rule: any) => [
+        ...(rule.debitAccounts || []),
+        ...(rule.creditAccounts || [])
+      ]);
+
+      const account = accounts?.find((a: any) => a.id === Number(id));
+
+      if (account) {
+        group.patchValue({ glAccountName: `(${account.glCode || ''})-${account.name || ''}` }, { emitEvent: false });
+      }
+    });
+
+    return group;
   }
 
   /**

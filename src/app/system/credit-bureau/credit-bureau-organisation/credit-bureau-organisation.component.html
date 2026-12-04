@@ -1,8 +1,16 @@
-<div class="container">
+<!--
+  Copyright since 2025 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+<div class="credit-bureau-org-page">
 
   <!-- Page heading -->
-  <div fxLayout="row" fxLayoutAlign="space-between center" class="m-b-16">
-    <div>
+  <div class="page-heading">
+    <div class="page-heading-text">
       <h3>Organisation Credit Bureau</h3>
       <p class="text-muted">
         View organisation configuration and manage its loan product mappings.
@@ -19,21 +27,23 @@
   <mat-card class="organisation-card">
     <mat-card-content>
 
-      <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
+      <div class="org-row">
+
         <div class="provider-icon">
           <fa-icon icon="money-check" size="2x"></fa-icon>
         </div>
 
-        <div fxFlex>
-          <h3>{{ organisation.alias || 'Organisation' }}</h3>
+        <div class="org-title">
+          <h3>{{ organisation?.alias || 'Organisation' }}</h3>
           <span class="text-muted">
-            {{ organisation.creditbureauSummary || 'Credit Bureau Organisation' }}
+            {{ organisation?.creditbureauSummary || 'Credit Bureau Organisation' }}
           </span>
         </div>
 
-        <div class="text-muted">
+        <div class="text-muted org-id">
           Organisation ID: {{ organisationBureauId }}
         </div>
+
       </div>
 
     </mat-card-content>
@@ -57,7 +67,7 @@
 
       <div class="table-responsive">
 
-        <table mat-table [dataSource]="mappings" class=" mat-elevation-z1">
+        <table mat-table [dataSource]="mappings" class="mappings-table">
 
           <!-- Loan Product -->
           <ng-container matColumnDef="loanProductName">
@@ -128,10 +138,11 @@
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
           <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
           <tr class="mat-row" *matNoDataRow>
-            <td class="mat-cell text-center" colspan="7">
+            <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">
               No loan product mappings configured for this organisation.
             </td>
           </tr>
@@ -141,6 +152,7 @@
       </div>
 
     </mat-card-content>
+
   </mat-card>
 
 </div>

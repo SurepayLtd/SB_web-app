@@ -2,9 +2,9 @@ name: Build and Push Docker Image
 
 on:
   push:
-    branches: [surepay-dev]
+    branches: [surepay-dev_bk_13_nov_2026] #[surepay-dev]
   pull_request:
-    branches: [surepay-dev]
+    branches: [surepay-dev_bk_13_nov_2026] #[surepay-dev]
 
 # Cancel in-progress runs on new pushes
 concurrency:

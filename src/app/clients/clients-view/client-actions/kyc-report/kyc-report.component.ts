@@ -1,21 +1,38 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { Component, inject, OnInit } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ClientsService } from '../../../clients.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { SettingsService } from '../../../../settings/settings.service';
-import { LoansService } from '../../../../loans/loans.service';
-import { SystemService } from '../../../../system/system.service';
 import { finalize } from 'rxjs/operators';
+import { SettingsService } from 'app/settings/settings.service';
+import { LoansService } from 'app/loans/loans.service';
+import { SystemService } from 'app/system/system.service';
+import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'mifosx-kyc-report',
   templateUrl: './kyc-report.component.html',
-  styleUrls: ['./kyc-report.component.scss']
+  styleUrls: ['./kyc-report.component.scss'],
+  imports: [
+    ...STANDALONE_SHARED_IMPORTS,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule
+  ]
 })
 export class KycReportComponent implements OnInit {
 
-  @Output() reportFormatChangeEvent = new EventEmitter<{ reportFormat: number }>();
+  private formBuilder = inject(UntypedFormBuilder);
+  private clientsService = inject(ClientsService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private settingsService = inject(SettingsService);
+  private systemService = inject(SystemService);
+  private loansService = inject(LoansService);
+  private snackBar = inject(MatSnackBar);
 
   clientId: any;
 
@@ -35,16 +52,7 @@ export class KycReportComponent implements OnInit {
   /** Client Data */
   kycData: any;
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private clientsService: ClientsService,
-    private snackBar: MatSnackBar,
-    private settingsService: SettingsService,
-    private formBuilder: UntypedFormBuilder,
-    private loansService: LoansService,
-    private systemService: SystemService
-  ) {
+  constructor() {
     {
       this.route.data.subscribe((data: { clientActionData: any }) => {
         this.kycData = data.clientActionData.narrations;
@@ -56,7 +64,6 @@ export class KycReportComponent implements OnInit {
 
   ngOnInit(): void {
     this.createReportForm();
-    this.buildDependencies();
     this.loadCreditBureau();
     this.loadTemplate();
   }
@@ -82,30 +89,10 @@ export class KycReportComponent implements OnInit {
         '',
         Validators.required
       ],
-      crbReportAction: ['']
-    });
-  }
-
-  /**
-   * Adds controls conditionally.
-   */
-  buildDependencies(): void {
-    const reportFormatControl = this.kycReportForm.get('crbReportFormat');
-    const reportActionControl = this.kycReportForm.get('crbReportAction');
-
-    reportFormatControl?.valueChanges.subscribe((reportFormat: number) => {
-      this.reportFormatChangeEvent.emit({ reportFormat });
-
-      if (reportFormat === 1) {
-        reportActionControl?.clearValidators();
-        reportActionControl?.reset(null, { emitEvent: false });
-        reportActionControl?.disable({ emitEvent: false });
-      } else {
-        reportActionControl?.setValidators([Validators.required]);
-        reportActionControl?.enable({ emitEvent: false });
-      }
-
-      reportActionControl?.updateValueAndValidity({ emitEvent: false });
+      crbReportAction: [
+        '',
+        Validators.required
+      ]
     });
   }
 
@@ -160,6 +147,7 @@ export class KycReportComponent implements OnInit {
           this.kycReportForm.patchValue({
             crbReportType: this.creditReportTypes[0]?.id ?? null,
             crbReportFormat: this.creditReportFormatTypes[0]?.id ?? null,
+            crbReportAction: this.creditReportActionTypes[0]?.id ?? null
           });
         },
         error: () => {
@@ -212,4 +200,26 @@ export class KycReportComponent implements OnInit {
   get isLoading(): boolean {
     return this.isLoadingBureau || this.isLoadingTemplate;
   }
+
+  get isPdfFormat(): boolean {
+    const selectedFormat = this.creditReportFormatTypes.find(
+      (format: any) => format.id === this.kycReportForm?.get('crbReportFormat')?.value
+    );
+
+    return selectedFormat?.value?.toLowerCase() === 'pdf';
+  }
+
+  onReportFormatChange(): void {
+    const actionControl = this.kycReportForm.get('crbReportAction');
+
+    if (this.isPdfFormat) {
+      actionControl?.setValidators(Validators.required);
+    } else {
+      actionControl?.clearValidators();
+      actionControl?.setValue(null);
+    }
+
+    actionControl?.updateValueAndValidity();
+  }
+
 }
