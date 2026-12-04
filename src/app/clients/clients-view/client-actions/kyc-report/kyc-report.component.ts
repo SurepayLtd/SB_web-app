@@ -39,6 +39,8 @@ export class KycReportComponent implements OnInit {
   creditBureaus: any[] = [];
   creditReportTypes: any[] = [];
   creditReportFormatTypes: any[] = [];
+  creditReportActionTypes: any[] = [];
+
 
   isLoadingBureau = false;
   isLoadingTemplate = false;
@@ -87,6 +89,10 @@ export class KycReportComponent implements OnInit {
         '',
         Validators.required
       ],
+      crbReportAction: [
+        '',
+        Validators.required
+      ]
     });
   }
 
@@ -135,11 +141,13 @@ export class KycReportComponent implements OnInit {
           // Only KYC Report (600), excluding Credit Report (500).
           this.creditReportTypes = (template?.creditReportTypes || []).filter((type: any) => type.id === 600);
 
-          this.creditReportFormatTypes = (template?.creditReportFormatTypes || []).filter((type: any) => type.id === 1);
+          this.creditReportFormatTypes = template?.creditReportFormatTypes || [];
+          this.creditReportActionTypes = template?.creditReportActionTypes || [];
 
           this.kycReportForm.patchValue({
             crbReportType: this.creditReportTypes[0]?.id ?? null,
             crbReportFormat: this.creditReportFormatTypes[0]?.id ?? null,
+            crbReportAction: this.creditReportActionTypes[0]?.id ?? null
           });
         },
         error: () => {
@@ -192,4 +200,26 @@ export class KycReportComponent implements OnInit {
   get isLoading(): boolean {
     return this.isLoadingBureau || this.isLoadingTemplate;
   }
+
+  get isPdfFormat(): boolean {
+    const selectedFormat = this.creditReportFormatTypes.find(
+      (format: any) => format.id === this.kycReportForm?.get('crbReportFormat')?.value
+    );
+
+    return selectedFormat?.value?.toLowerCase() === 'pdf';
+  }
+
+  onReportFormatChange(): void {
+    const actionControl = this.kycReportForm.get('crbReportAction');
+
+    if (this.isPdfFormat) {
+      actionControl?.setValidators(Validators.required);
+    } else {
+      actionControl?.clearValidators();
+      actionControl?.setValue(null);
+    }
+
+    actionControl?.updateValueAndValidity();
+  }
+
 }

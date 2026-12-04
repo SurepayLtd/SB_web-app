@@ -68,7 +68,7 @@
               {{ 'labels.inputs.Report Format' | translate }}
             </mat-label>
 
-            <mat-select formControlName="crbReportFormat" required>
+            <mat-select formControlName="crbReportFormat" required (selectionChange)="onReportFormatChange()">
               @for (format of creditReportFormatTypes; track format.id) {
                 <mat-option [value]="format.id">
                   {{ format.value | uppercase }}
@@ -85,27 +85,29 @@
           </mat-form-field>
 
           <!-- Report Action -->
-          <mat-form-field>
+          @if (isPdfFormat) {
+            <mat-form-field>
 
-            <mat-label>
-              {{ 'labels.inputs.Report Action' | translate }}
-            </mat-label>
+              <mat-label>
+                {{ 'labels.inputs.Report Action' | translate }}
+              </mat-label>
 
-            <mat-select formControlName="crbReportAction" required>
-              @for (action of creditReportActionTypes; track action.id) {
-                <mat-option [value]="action.id">
-                  {{ action.value | titlecase }}
-                </mat-option>
+              <mat-select formControlName="crbReportAction" required>
+                @for (action of creditReportActionTypes; track action.id) {
+                  <mat-option [value]="action.id">
+                    {{ action.value | titlecase }}
+                  </mat-option>
+                }
+              </mat-select>
+
+              @if (creditReportForm.controls.crbReportAction.hasError('required')) {
+                <mat-error>
+                  Report Action is <strong>required</strong>
+                </mat-error>
               }
-            </mat-select>
 
-            @if (creditReportForm.controls.crbReportAction.hasError('required')) {
-              <mat-error>
-                Report Action is <strong>required</strong>
-              </mat-error>
-            }
-
-          </mat-form-field>
+            </mat-form-field>
+          }
 
         </div>
 

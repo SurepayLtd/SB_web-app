@@ -53,6 +53,13 @@ import { WorkingCapitalUndoWriteOffComponent } from '../working-capital/loan-acc
 import { WorkingCapitalRecoveryPaymentComponent } from '../working-capital/loan-account-actions/recovery-payment/recovery-payment.component';
 import { WorkingCapitalPrepayLoanComponent } from '../working-capital/loan-account-actions/prepay-loan/prepay-loan.component';
 import { LoanProductService } from 'app/products/loan-products/services/loan-product.service';
+import {
+  CreditEnquiryComponent
+} from 'app/loans/loans-view/loan-account-actions/credit-enquiry/credit-enquiry.component';
+import { CreditScoreComponent } from 'app/loans/loans-view/loan-account-actions/credit-score/credit-score.component';
+import {
+  CrbCreditReportComponent
+} from 'app/loans/loans-view/loan-account-actions/crb-credit-report/crb-credit-report.component';
 
 /**
  * Loan Account Actions component.
@@ -62,7 +69,6 @@ import { LoanProductService } from 'app/products/loan-products/services/loan-pro
   templateUrl: './loan-account-actions.component.html',
   styleUrls: [],
   imports: [
-    ...STANDALONE_SHARED_IMPORTS,
     LoansAccountCloseComponent,
     UndoApprovalComponent,
     AssignLoanOfficerComponent,
@@ -102,7 +108,10 @@ import { LoanProductService } from 'app/products/loan-products/services/loan-pro
     WorkingCapitalUndoWriteOffComponent,
     WorkingCapitalRecoveryPaymentComponent,
     WorkingCapitalPrepayLoanComponent,
-    MassWaiverComponent
+    MassWaiverComponent,
+    CreditEnquiryComponent,
+    CreditScoreComponent,
+    CrbCreditReportComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

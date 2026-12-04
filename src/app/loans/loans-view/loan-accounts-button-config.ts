@@ -404,7 +404,19 @@ export class LoansAccountButtonConfiguration {
           {
             name: 'Loan Screen Reports',
             taskPermissionName: 'READ_LOAN'
-          }
+          },
+          {
+            name: 'Credit Score',
+            taskPermissionName: 'CREATE_CRBCREDIT'
+          },
+          {
+            name: 'Credit Enquiry',
+            taskPermissionName: 'CREATE_CRBCREDIT'
+          },
+          {
+            name: 'Credit Report',
+            taskPermissionName: 'CREATE_CRBCREDIT'
+          },
         ];
         this.optionPaymentArray = [];
         break;

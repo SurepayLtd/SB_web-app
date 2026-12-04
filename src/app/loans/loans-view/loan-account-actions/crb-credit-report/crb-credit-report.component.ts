@@ -188,4 +188,25 @@ export class CrbCreditReportComponent implements OnInit {
   get isLoading(): boolean {
     return this.isLoadingBureau || this.isLoadingTemplate;
   }
+
+  get isPdfFormat(): boolean {
+    const selectedFormat = this.creditReportFormatTypes.find(
+      (format: any) => format.id === this.creditReportForm?.get('crbReportFormat')?.value
+    );
+
+    return selectedFormat?.value?.toLowerCase() === 'pdf';
+  }
+
+  onReportFormatChange(): void {
+    const actionControl = this.creditReportForm.get('crbReportAction');
+
+    if (this.isPdfFormat) {
+      actionControl?.setValidators(Validators.required);
+    } else {
+      actionControl?.clearValidators();
+      actionControl?.setValue(null);
+    }
+
+    actionControl?.updateValueAndValidity();
+  }
 }
