@@ -122,12 +122,14 @@ export class RunReportComponent implements OnInit {
    */
   constructor() {
     this.report.name = this.route.snapshot.params['name'];
+
     this.route.queryParams
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((queryParams: { type: any; id: any }) => {
         this.report.type = queryParams.type;
         this.report.id = queryParams.id;
       });
+
     this.route.data
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((data: { reportParameters: ReportParameter[]; configurations: any }) => {
@@ -136,12 +138,17 @@ export class RunReportComponent implements OnInit {
         this.reportForm = new FormGroup({});
         this.parentParameters = [];
         this.dateRangeValidatorApplied = false;
-        // Resolver data must remain unchanged for other reports sharing DefaultClient.
-        this.paramData = data.reportParameters.map((parameter) => ({
+
+        // Because the resolver now returns clean `ReportParameter` instances,
+        // we just map them to ensure the `selectOptions` and `childParameters`
+        // arrays are fresh and not shared by reference.
+        this.paramData = (data.reportParameters ?? []).map((parameter) => ({
           ...parameter,
           selectOptions: [...(parameter.selectOptions ?? [])],
           childParameters: [] as ReportParameter[]
         }));
+
+        // Apply the Client ID logic if it's a Client Report
         this.paramData
           .filter((parameter) => this.isClientIdParameter(parameter))
           .forEach((parameter) => {
@@ -151,7 +158,9 @@ export class RunReportComponent implements OnInit {
             parameter.inputName = 'R_clientId';
             parameter.pentahoName = 'R_clientId';
           });
+
         this.createRunReportForm();
+
         if (this.isTableReport()) {
           const amazonS3Config = data.configurations.globalConfiguration.find(
             (config: GlobalConfiguration) => config.name === 'amazon-s3'

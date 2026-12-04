@@ -37,18 +37,21 @@ export class ReportsService {
 
   /**
    * @param {string} reportName Report name for which parameters are needed.
-   * @param selfService determines whether its a selfservice report or
+   * @param isSelfServiceUser determines whether its a selfservice report or
    * @returns {Observable<ReportParameter[]>}
    */
-  getReportParams(reportName: string, selfService: boolean): Observable<ReportParameter[]> {
+  getReportParams(reportName: string, isSelfServiceUser: boolean): Observable<ReportParameter[]> {
     const httpParams = new HttpParams()
-      .set('R_reportListing', `'${reportName}'`)
-      .set('parameterType', 'true')
-      .set('R_isSelfServiceUser', String(selfService));
+      .set('R_reportListing', reportName)
+      .set('R_isSelfServiceUser', String(isSelfServiceUser))
+      .set('parameterType', 'true');
 
-    return this.http
-      .get(`/runreports/FullParameterList`, { params: httpParams })
-      .pipe(map((response: any) => response.data.map((entry: any) => new ReportParameter(entry.row))));
+    return this.http.get(`/runreports/FullParameterList`, { params: httpParams })
+      .pipe(
+        map((response: any) =>
+          response.data.map((entry: any) => new ReportParameter(entry.row))
+        )
+      );
   }
 
   /**

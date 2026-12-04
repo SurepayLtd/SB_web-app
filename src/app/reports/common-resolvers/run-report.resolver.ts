@@ -17,6 +17,7 @@ import { Observable } from 'rxjs';
 
 /** Custom Services */
 import { ReportsService } from '../reports.service';
+import { ReportParameter } from 'app/reports/common-models/report-parameter.model';
 
 /**
  * Reports data resolver.
@@ -25,7 +26,7 @@ import { ReportsService } from '../reports.service';
 export class RunReportResolver {
   private reportsService = inject(ReportsService);
 
-  resolve(route: ActivatedRouteSnapshot): Observable<any> {
+  resolve(route: ActivatedRouteSnapshot): Observable<ReportParameter[]> {
     const reportName = route.params['name'];
 
     const reports = route.parent?.data['reports'] as Report[];
